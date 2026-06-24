@@ -1,4 +1,3 @@
-import { getStaticPropsRevalidate } from 'next-swr';
 import { useState } from 'react';
 import useSWR from 'swr';
 
@@ -453,7 +452,7 @@ export async function getStaticPaths() {
   };
 }
 
-export const getStaticProps = getStaticPropsRevalidate(async (context) => {
+export async function getStaticProps(context) {
   const userTryingToGet = user.createAnonymous();
 
   try {
@@ -504,4 +503,4 @@ export const getStaticProps = getStaticPropsRevalidate(async (context) => {
 
     revalidate: 10,
   };
-});
+}
